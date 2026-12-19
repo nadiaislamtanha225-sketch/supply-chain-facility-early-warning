@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supply-chain-facility-early-warning"
+version = "0.1.0"
+description = "Supply-chain early warning from facility readings: detect abnormal power, gas, thermal and material-quality signals and report the supply at risk."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nadia Islam Tanha" }]
+keywords = ["supply chain", "early warning", "anomaly detection", "semiconductor", "resilience"]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sc-early-warning = "sc_early_warning.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
